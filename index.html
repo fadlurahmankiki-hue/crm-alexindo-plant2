@@ -162,13 +162,87 @@
     </div>
   </div>
 
+  <!-- ==================== EDIT ROLL CHANGE MODAL (KHUSUS KIKI & HIDRIS) ==================== -->
+  <div id="edit-rc-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Edit Data Roll Change</h3>
+          <p id="edit-rc-subtitle" class="text-xs text-slate-500 mt-0.5">Koreksi data penggantian roll (Khusus Kepala Bagian / Admin)</p>
+        </div>
+        <button type="button" onclick="window.closeEditRcModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <form onsubmit="return window.submitEditRcModal(event);" class="mt-4 space-y-3.5 text-xs">
+        <input type="hidden" id="edit-rc-prod-id" value="">
+        <input type="hidden" id="edit-rc-index" value="">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Jenis Roll *</label>
+            <select id="edit-rc-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white">
+              <option value="WR Top">WR Top (Scrap ≤ 370)</option>
+              <option value="WR Bottom">WR Bottom (Scrap ≤ 370)</option>
+              <option value="IMR Top">IMR Top (Scrap ≤ 440)</option>
+              <option value="IMR Bottom">IMR Bottom (Scrap ≤ 440)</option>
+              <option value="BUR Top">BUR Top (Scrap ≤ 1050)</option>
+              <option value="BUR Bottom">BUR Bottom (Scrap ≤ 1050)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">No. Roll Baru Pasang *</label>
+            <input type="text" id="edit-rc-number" required="" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">No. Roll Diganti (Sebelumnya)</label>
+            <input type="text" id="edit-rc-replaced" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Diameter (Ø mm)</label>
+            <input type="text" id="edit-rc-diameter" inputmode="decimal" class="fmt-decimal w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Length (Km) — Auto ÷1000 m</label>
+            <input type="text" id="edit-rc-length" inputmode="numeric" placeholder="Input meter, cth: 250560" class="fmt-meter-to-km w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tonase Total (T) — Auto ÷1000 Kg</label>
+            <input type="text" id="edit-rc-tonnage" inputmode="numeric" placeholder="Input Kg, cth: 10000000" class="fmt-kg-to-ton w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Roughness (µm)</label>
+            <input type="text" id="edit-rc-roughness" inputmode="decimal" class="fmt-decimal w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">No. Choke OS</label>
+            <input type="text" id="edit-rc-choke-os" placeholder="Cth: OS-01" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">No. Choke DS</label>
+            <input type="text" id="edit-rc-choke-ds" placeholder="Cth: DS-01" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Remarks</label>
+            <input type="text" id="edit-rc-remarks" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="window.closeEditRcModal()" class="px-4 py-2 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl font-bold text-white bg-[#0A1195] hover:bg-blue-900">Simpan Perubahan Roll</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== AUDIT LOG / LOG AKTIVITAS MODAL ==================== -->
   <div id="audit-log-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-6 border border-slate-200 max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Log Aktivitas &amp; Audit Trail</h3>
-          <p class="text-xs text-slate-500">Mencatat riwayat penambahan, edit, import, dan penghapusan data oleh setiap user beserta waktunya.</p>
+          <p class="text-xs text-slate-500">Mencatat riwayat penambahan, edit, import, backup, dan penghapusan data oleh setiap user beserta waktunya.</p>
         </div>
         <button type="button" onclick="window.closeAuditLogModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Tutup ✕</button>
       </div>
@@ -261,7 +335,7 @@
 
         <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500">
           <p class="font-semibold text-slate-700">Akses Terbatas Personil Berwenang:</p>
-          <p class="mt-0.5">Kepala Shift, Asisten Kepala Shift (Arman, Diki, Arya, Asep, Malik, Komarudin, Suwardi, Ripai), Eko Saputro, Hidris Sulistio, dan Kiki (Admin / Engineer).</p>
+          <p class="mt-0.5">Kepala Shift, Asisten Kepala Shift (Arman, Diki, Arya, Asep Irpan, Malik Ibrahim, Komarudin, Suwardi, Ripai), Eko Saputro (Supervisor/Opr. Support), Hidris Sulistio (Kepala Bagian), dan Kiki (Admin/Engineer).</p>
           <div class="mt-1.5 flex items-center justify-between">
             <p class="text-[10px] font-semibold text-[#0A1195]">Password awal: <span class="font-mono bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">123456</span></p>
             <button type="button" onclick="window.openCloudConfigModal()" class="text-[10px] font-bold text-indigo-700 hover:underline">Setup Cloud Firebase</button>
@@ -281,7 +355,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-slate-900">Permintaan Reset Kata Sandi</h3>
-            <p class="text-xs text-slate-500">Persetujuan kata sandi baru dilakukan oleh Kiki (Admin / Engineer)</p>
+            <p class="text-xs text-slate-500">Persetujuan kata sandi baru dilakukan oleh Kiki (Admin/Engineer)</p>
           </div>
         </div>
         <button type="button" onclick="window.closeForgotPasswordModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
@@ -377,6 +451,9 @@
             <button type="button" onclick="window.forceCloudRefresh()" class="px-3.5 py-2 rounded-xl font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200">
               Tarik / Sinkron Cloud Sekarang
             </button>
+            <button type="button" onclick="window.downloadFullJsonBackup()" class="px-3.5 py-2 rounded-xl font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300">
+              Download Full Backup (.JSON)
+            </button>
             <button type="button" onclick="window.clearSavedCloudConfig()" class="px-3 py-2 rounded-xl font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200">
               Reset ke Default Permanen
             </button>
@@ -430,7 +507,7 @@
             <div class="w-7 h-7 rounded-lg bg-[#0A1195] text-white flex items-center justify-center font-bold text-xs" id="header-user-avatar">K</div>
             <div>
               <p id="header-user-name" class="text-xs font-bold text-slate-900 leading-none">Kiki Fadlurahman</p>
-              <p id="header-user-role" class="text-[10px] font-medium text-slate-500 mt-0.5">Admin / Engineer</p>
+              <p id="header-user-role" class="text-[10px] font-medium text-slate-500 mt-0.5">Admin/Engineer</p>
             </div>
           </div>
 
@@ -596,8 +673,8 @@
                 <label class="block text-xs font-bold text-slate-700 mb-1">Kepala Shift / Grup *</label>
                 <select id="prod-group" onchange="window.populateOperatorDropdowns()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-[#0A1195]">
                   <option value="Grup Arman">Grup Arman (Armanudin &amp; Diki)</option>
-                  <option value="Grup Arya">Grup Arya (Arya &amp; Asep)</option>
-                  <option value="Grup Malik">Grup Malik (Malik &amp; Komarudin)</option>
+                  <option value="Grup Arya">Grup Arya (Arya &amp; Asep Irpan)</option>
+                  <option value="Grup Malik">Grup Malik (Malik Ibrahim &amp; Komarudin)</option>
                   <option value="Grup Suwardi">Grup Suwardi (Suwardi &amp; Ripai)</option>
                 </select>
               </div>
@@ -750,7 +827,7 @@
             <div id="subtab-roll" class="hidden space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <p class="text-xs text-slate-600">
-                  Bagian ini <strong>opsional</strong> — cukup isi baris roll yang diganti pada shift ini. Batas scrap diameter roll adalah <strong>370 mm</strong>.
+                  Bagian ini <strong>opsional</strong> — cukup isi baris roll yang diganti pada shift ini. Standar scrap diameter: <strong>WR ≤ 370 mm</strong>, <strong>IMR ≤ 440 mm</strong>, <strong>BUR ≤ 1050 mm</strong>. Pada kolom <strong>Length (Km)</strong> ketik dalam <strong>meter</strong> (misal <code>250560</code> → <code>250,560</code> Km) dan kolom <strong>Tonase (T)</strong> ketik dalam <strong>Kg</strong> (misal <code>10000000</code> → <code>10.000,000</code> Ton).
                 </p>
                 <button type="button" onclick="window.addRollChangeRow()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-[#0A1195] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition shrink-0">
                   + Tambah Baris Roll
@@ -758,17 +835,18 @@
               </div>
 
               <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-                <table class="w-full text-left border-collapse text-xs min-w-[1060px]">
+                <table class="w-full text-left border-collapse text-xs min-w-[1240px]">
                   <thead>
                     <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                      <th class="py-2.5 px-3 w-40">Jenis Roll</th>
+                      <th class="py-2.5 px-3 w-36">Jenis Roll</th>
                       <th class="py-2.5 px-3 w-36">No. Roll Baru Pasang</th>
-                      <th class="py-2.5 px-3 w-36">No. Roll Diganti (Shift Sblm)</th>
+                      <th class="py-2.5 px-3 w-36">No. Roll Diganti (Sblm)</th>
                       <th class="py-2.5 px-3 w-28">Diameter (Ø)</th>
-                      <th class="py-2.5 px-3 w-28">Length (Km)</th>
-                      <th class="py-2.5 px-3 w-32">Tonase Total (T)</th>
+                      <th class="py-2.5 px-3 w-36">Length (Km) <span class="text-[9px] text-blue-700 normal-case block font-semibold">Input meter → auto Km</span></th>
+                      <th class="py-2.5 px-3 w-36">Tonase (T) <span class="text-[9px] text-blue-700 normal-case block font-semibold">Input Kg → auto Ton</span></th>
                       <th class="py-2.5 px-3 w-28">Roughness (µm)</th>
-                      <th class="py-2.5 px-3 w-32">No. Choke</th>
+                      <th class="py-2.5 px-3 w-28">No. Choke OS</th>
+                      <th class="py-2.5 px-3 w-28">No. Choke DS</th>
                       <th class="py-2.5 px-3">Remarks</th>
                       <th class="py-2.5 px-2 w-10 text-center"></th>
                     </tr>
@@ -835,7 +913,7 @@
           <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Riwayat Laporan Produksi Shift</h3>
-              <p class="text-xs text-slate-500">Edit dan hapus laporan hanya dapat dilakukan oleh Kiki (Admin / Engineer) dan Hidris.</p>
+              <p class="text-xs text-slate-500">Edit dan hapus laporan hanya dapat dilakukan oleh Kiki (Admin/Engineer) dan Hidris (Kepala Bagian).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="window.downloadExcelTemplate('production')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition">
@@ -1373,17 +1451,17 @@
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-blue-700">Work Roll (WR)</span>
             <p id="rc-kpi-wr" class="text-2xl font-extrabold text-[#0A1195] mt-1">0x</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">Penggantian WR</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Scrap Std: ≤ 370 mm</p>
           </div>
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-indigo-700">Intermediate Roll (IMR)</span>
             <p id="rc-kpi-imr" class="text-2xl font-extrabold text-indigo-700 mt-1">0x</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">Penggantian IMR</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Scrap Std: ≤ 440 mm</p>
           </div>
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-amber-700">Back-Up Roll (BUR)</span>
             <p id="rc-kpi-bur" class="text-2xl font-extrabold text-amber-700 mt-1">0x</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">Penggantian BUR</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Scrap Std: ≤ 1050 mm</p>
           </div>
         </div>
 
@@ -1391,7 +1469,7 @@
           <div class="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
               <h2 class="text-base font-extrabold text-slate-900">Roll Change Report</h2>
-              <p class="text-xs text-slate-500">Rekap penggantian Work Roll, Intermediate Roll, dan Back-Up Roll beserta parameter teknis lengkap.</p>
+              <p class="text-xs text-slate-500">Rekap penggantian Work Roll, Intermediate Roll, dan Back-Up Roll. Edit langsung tersedia khusus untuk Kiki (Admin/Engineer) &amp; Hidris (Kepala Bagian).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="window.downloadExcelTemplate('rollchange')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300">
@@ -1451,11 +1529,13 @@
                   <th class="py-3 px-4 text-right">Length (Km)</th>
                   <th class="py-3 px-4 text-right">Tonase (T)</th>
                   <th class="py-3 px-4 text-right">Roughness (µm)</th>
-                  <th class="py-3 px-4">No. Choke</th>
+                  <th class="py-3 px-4">No. Choke OS</th>
+                  <th class="py-3 px-4">No. Choke DS</th>
                   <th class="py-3 px-4">Remarks</th>
+                  <th class="py-3 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="rc-report-tbody" class="divide-y divide-slate-100"><tr><td colspan="11" class="py-8 text-center text-slate-400">Belum ada data penggantian roll pada periode ini.</td></tr></tbody>
+              <tbody id="rc-report-tbody" class="divide-y divide-slate-100"><tr><td colspan="13" class="py-8 text-center text-slate-400">Belum ada data penggantian roll pada periode ini.</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -1463,11 +1543,11 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900">Tracking Umur Pakai Roll (Batas Scrap Diameter 370 mm)</h3>
-              <p class="text-xs text-slate-500">Menghitung akumulasi Tonase &amp; Length (Km) tiap nomor roll lintas pemasangan serta status jarak menuju batas scrap <strong>370 mm</strong>.</p>
+              <h3 class="text-base font-extrabold text-slate-900">Tracking Umur Pakai Roll (Standar Scrap: WR 370 mm • IMR 440 mm • BUR 1050 mm)</h3>
+              <p class="text-xs text-slate-500">Menghitung akumulasi Tonase &amp; Length (Km) tiap nomor roll lintas pemasangan serta sisa margin menuju batas scrap sesuai jenis roll.</p>
             </div>
             <span class="px-3 py-1 rounded-full bg-blue-50 text-[#0A1195] border border-blue-200 text-xs font-extrabold">
-              Batas Scrap: ≤ 370 mm
+              Std Scrap: WR ≤370 • IMR ≤440 • BUR ≤1050 mm
             </span>
           </div>
           <div class="overflow-x-auto">
@@ -1480,12 +1560,13 @@
                   <th class="py-3 px-4 text-right">Akumulasi Tonase (T)</th>
                   <th class="py-3 px-4 text-right">Akumulasi Length (Km)</th>
                   <th class="py-3 px-4 text-right">Diameter Terakhir (mm)</th>
-                  <th class="py-3 px-4 text-right">Sisa ke Scrap 370 mm</th>
+                  <th class="py-3 px-4 text-right">Std Scrap (mm)</th>
+                  <th class="py-3 px-4 text-right">Sisa ke Scrap</th>
                   <th class="py-3 px-4 text-center">Status Roll</th>
                 </tr>
               </thead>
               <tbody id="roll-lifecycle-tbody" class="divide-y divide-slate-100">
-                <tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada riwayat nomor roll tercatat.</td></tr>
+                <tr><td colspan="9" class="py-8 text-center text-slate-400">Belum ada riwayat nomor roll tercatat.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1533,8 +1614,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900 uppercase">SUMMARY PRODUKSI — COLD ROLLING MILL</h2>
-              <p class="text-xs text-slate-500">Rekap harian &amp; bulanan otomatis terisi dari inputan shift produksi (terpisah per bulan).</p>
+              <h2 class="text-base font-extrabold text-slate-900 uppercase">SUMMARY PRODUKSI &amp; OIL CELLAR — COLD ROLLING MILL</h2>
+              <p class="text-xs text-slate-500">Rekap harian &amp; bulanan otomatis terisi lengkap (Uraian Proses, Dimensi, Quaker Oil, dan Rata-rata Oil Cellar Check).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <label class="text-xs font-bold text-slate-600">Bulan Rekap:</label>
@@ -1557,8 +1638,10 @@
                   <th colspan="6" class="py-1.5 px-2 bg-blue-100 text-[#0A1195]">PRODUKSI (KG)</th>
                   <th colspan="3" class="py-1.5 px-2 bg-red-100 text-red-900">SCRAP (KG)</th>
                   <th rowspan="2" class="py-2 px-2.5 bg-amber-100 text-amber-950">YIELD<br>(%)</th>
+                  <th colspan="2" class="py-1.5 px-2 bg-indigo-100 text-indigo-950">DIMENSI AVG</th>
                   <th colspan="4" class="py-1.5 px-2 bg-emerald-100 text-emerald-950">QUAKER ROLLING OIL</th>
                   <th rowspan="2" class="py-2 px-2.5 bg-slate-200">EFEV OIL<br>(Kg/T)</th>
+                  <th colspan="7" class="py-1.5 px-2 bg-cyan-100 text-cyan-950">OIL CELLAR CHECK (AVG HARIAN)</th>
                   <th rowspan="2" class="py-2 px-2.5 bg-rose-100 text-rose-950">DOWNTIME<br>(Menit)</th>
                 </tr>
                 <tr class="bg-slate-100 text-slate-800 font-bold text-center">
@@ -1571,10 +1654,19 @@
                   <th class="py-1.5 px-2.5">Q3</th>
                   <th class="py-1.5 px-2.5">Q5</th>
                   <th class="py-1.5 px-2.5">TOTAL</th>
+                  <th class="py-1.5 px-2.5">THICK (mm)</th>
+                  <th class="py-1.5 px-2.5">WIDTH (mm)</th>
                   <th class="py-1.5 px-2.5">PAKAI (L)</th>
                   <th class="py-1.5 px-2.5">PAKAI (Kg)</th>
                   <th class="py-1.5 px-2.5">AMBIL CRM (L)</th>
                   <th class="py-1.5 px-2.5">SISA CRM (L)</th>
+                  <th class="py-1.5 px-2.5">CONC (%)</th>
+                  <th class="py-1.5 px-2.5">COND (µS)</th>
+                  <th class="py-1.5 px-2.5">pH</th>
+                  <th class="py-1.5 px-2.5">LEVEL (m³)</th>
+                  <th class="py-1.5 px-2.5">TEMP (°C)</th>
+                  <th class="py-1.5 px-2.5">Fe (PPM)</th>
+                  <th class="py-1.5 px-2.5">DEMIN (m³)</th>
                 </tr>
               </thead>
               <tbody id="summary-excel-tbody"></tbody>
@@ -1609,7 +1701,7 @@
           <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Daily Production Report CRM (Format WhatsApp)</h3>
-              <p class="text-xs text-slate-500">Otomatis terisi dari input produksi harian, kumulatif bulanan, konsumsi Rolling Oil (EFEV), Downtime Details, serta Concentration &amp; Fe Coolant Shift 1–3.</p>
+              <p class="text-xs text-slate-500">Otomatis terisi sesuai format laporan harian CRM lengkap dengan detail pergantian roll (roll lama &amp; roll baru), Downtime, Concentration, Fe, dan Conductivity Shift 1–3.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="flex flex-col sm:flex-row sm:items-center gap-1.5">
@@ -1622,7 +1714,7 @@
             </div>
           </div>
           <div class="p-5">
-            <textarea id="wa-report-output" rows="28" readonly="" class="w-full p-4 rounded-2xl border border-slate-300 bg-slate-50 font-mono text-xs text-slate-800 leading-relaxed focus:outline-none"></textarea>
+            <textarea id="wa-report-output" rows="34" readonly="" class="w-full p-4 rounded-2xl border border-slate-300 bg-slate-50 font-mono text-xs text-slate-800 leading-relaxed focus:outline-none"></textarea>
           </div>
         </div>
       </section>
@@ -1642,6 +1734,28 @@
               <button type="button" onclick="window.openAuditLogModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100">
                 Log Aktivitas (<span id="audit-count-label">0</span>)
               </button>
+            </div>
+          </div>
+
+          <!-- Full Backup & Restore Database (.JSON) -->
+          <div class="p-5 border-b border-slate-200 bg-emerald-50/40 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xs font-extrabold text-emerald-900 uppercase">Backup &amp; Restore Database Lengkap (.JSON)</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Aman Sebelum Deploy Ulang</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">
+                Unduh seluruh data (Hasil Produksi, Downtime, Consumable &amp; Oil, Roll Change, Saldo Awal, Akun &amp; Log) ke dalam 1 file cadangan di HP/Laptop Anda.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="window.downloadFullJsonBackup()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span>⬇ Download Full Backup (.JSON)</span>
+              </button>
+              <label id="btn-restore-json-wrap" class="px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-900 bg-white hover:bg-emerald-50 border border-emerald-300 shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span>⬆ Restore File Backup (.JSON)</span>
+                <input type="file" accept=".json,application/json" onchange="window.handleRestoreJsonBackup(event)" class="hidden">
+              </label>
             </div>
           </div>
 
@@ -1676,8 +1790,8 @@
                 <select id="new-user-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
                   <option value="Kepala Shift">Kepala Shift</option>
                   <option value="Asisten Kepala Shift">Asisten Kepala Shift</option>
-                  <option value="Admin / Planner">Admin / Planner</option>
-                  <option value="Foreman / Admin">Foreman / Admin</option>
+                  <option value="Supervisor / Opr. Support">Supervisor / Opr. Support</option>
+                  <option value="Kepala Bagian">Kepala Bagian</option>
                   <option value="Admin / Engineer">Admin / Engineer</option>
                 </select>
               </div>
@@ -1755,14 +1869,14 @@
     ];
 
     const DEFAULT_USERS = [
-      { id: "u-kiki", name: "Kiki Fadlurahman", username: "kiki", password: "123456", group: "Staff / Management", role: "Admin / Engineer" },
-      { id: "u-hidris", name: "Hidris Sulistio", username: "hidris", password: "123456", group: "Staff / Management", role: "Foreman / Admin" },
-      { id: "u-eko", name: "Eko Saputro", username: "eko", password: "123456", group: "Staff / Management", role: "Admin / Planner" },
+      { id: "u-kiki", name: "Kiki Fadlurahman", username: "kiki", password: "123456", group: "Staff / Management", role: "Admin/Engineer" },
+      { id: "u-hidris", name: "Hidris Sulistio", username: "hidris", password: "123456", group: "Staff / Management", role: "Kepala Bagian" },
+      { id: "u-eko", name: "Eko Saputro", username: "eko", password: "123456", group: "Staff / Management", role: "Supervisor/Opr. Support" },
       { id: "u-arman", name: "Armanudin", username: "arman", password: "123456", group: "Grup Arman", role: "Kepala Shift" },
       { id: "u-diki", name: "Diki Susanto", username: "diki", password: "123456", group: "Grup Arman", role: "Asisten Kepala Shift" },
-      { id: "u-arya", name: "Arya Wiguna", username: "arya", password: "123456", group: "Grup Arya", role: "Kepala Shift" },
-      { id: "u-asep", name: "Asep Saepudin", username: "asep", password: "123456", group: "Grup Arya", role: "Asisten Kepala Shift" },
-      { id: "u-malik", name: "Abdul Malik", username: "malik", password: "123456", group: "Grup Malik", role: "Kepala Shift" },
+      { id: "u-arya", name: "Arya Nugraha", username: "arya", password: "123456", group: "Grup Arya", role: "Kepala Shift" },
+      { id: "u-asep", name: "Asep Irpan", username: "asep", password: "123456", group: "Grup Arya", role: "Asisten Kepala Shift" },
+      { id: "u-malik", name: "Malik Ibrahim", username: "malik", password: "123456", group: "Grup Malik", role: "Kepala Shift" },
       { id: "u-komarudin", name: "Komarudin", username: "komarudin", password: "123456", group: "Grup Malik", role: "Asisten Kepala Shift" },
       { id: "u-suwardi", name: "Suwardi", username: "suwardi", password: "123456", group: "Grup Suwardi", role: "Kepala Shift" },
       { id: "u-ripai", name: "Ripai", username: "ripai", password: "123456", group: "Grup Suwardi", role: "Asisten Kepala Shift" }
@@ -1789,6 +1903,22 @@
       resetRequests: [],
       auditLogs: []
     };
+
+    function syncDefaultPersonnelMetadata(usersList) {
+      const defaultsMap = new Map(DEFAULT_USERS.map(u => [u.id, u]));
+      return (Array.isArray(usersList) ? usersList : []).map(u => {
+        const def = defaultsMap.get(u.id);
+        if (def) {
+          return {
+            ...u,
+            name: def.name,
+            role: def.role,
+            group: def.group
+          };
+        }
+        return u;
+      });
+    }
 
     // -------------------------------------------------------------------------
     // 2. INDONESIAN DATE FORMATTING, NUMBER, TIME & SANITIZATION HELPERS
@@ -1951,6 +2081,17 @@
       return formattedInt;
     }
 
+    // Operator mengetik angka dalam meter atau Kg (contoh: 250560 -> 250,560; 10000000 -> 10.000,000)
+    function formatLiveThousandScale3Dec(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      const padded = digits.padStart(4, "0");
+      const intRaw = padded.slice(0, -3).replace(/^0+(?=\d)/, "") || "0";
+      const dec = padded.slice(-3);
+      const intFormatted = intRaw.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return `${intFormatted},${dec}`;
+    }
+
     function formatTimeAutoDot(raw) {
       const digits = String(raw || "").replace(/\D/g, "").slice(0, 4);
       if (digits.length === 0) return "";
@@ -2000,6 +2141,13 @@
 
     function isMainAdmin() {
       return Boolean(currentUser && currentUser.username === "kiki");
+    }
+
+    function getRollScrapLimit(rollType) {
+      const t = String(rollType || "").toUpperCase();
+      if (t.startsWith("BUR")) return 1050;
+      if (t.startsWith("IMR")) return 440;
+      return 370;
     }
 
     function sanitizeForFirestore(val) {
@@ -2128,7 +2276,7 @@
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== "object") return;
         if (Array.isArray(parsed.users) && parsed.users.length > 0) {
-          state.users = mergeById(parsed.users, DEFAULT_USERS);
+          state.users = syncDefaultPersonnelMetadata(mergeById(parsed.users, DEFAULT_USERS));
         }
         if (Array.isArray(parsed.productions)) state.productions = parsed.productions;
         if (Array.isArray(parsed.downtimes)) state.downtimes = parsed.downtimes;
@@ -2177,7 +2325,8 @@
             lengthKm: parseId(row.querySelector(".rc-row-length")?.value),
             tonnage: parseId(row.querySelector(".rc-row-tonnage")?.value),
             roughness: parseId(row.querySelector(".rc-row-roughness")?.value),
-            choke: row.querySelector(".rc-row-choke")?.value || "",
+            chokeOs: row.querySelector(".rc-row-choke-os")?.value || "",
+            chokeDs: row.querySelector(".rc-row-choke-ds")?.value || "",
             remarks: row.querySelector(".rc-row-remarks")?.value || ""
           }))
         };
@@ -2346,7 +2495,7 @@
     function applyRemoteDataToState(remote) {
       if (!remote || typeof remote !== "object") return;
       if (Array.isArray(remote.users) && remote.users.length > 0) {
-        state.users = mergeById(remote.users, DEFAULT_USERS);
+        state.users = syncDefaultPersonnelMetadata(mergeById(remote.users, DEFAULT_USERS));
       }
       if (Array.isArray(remote.productions)) {
         state.productions = hasPendingCloudChanges ? mergeById(remote.productions, state.productions) : remote.productions;
@@ -2570,6 +2719,111 @@
     };
 
     // -------------------------------------------------------------------------
+    // FULL JSON BACKUP & RESTORE (ANTI-HILANG SEBELUM DEPLOY)
+    // -------------------------------------------------------------------------
+    window.downloadFullJsonBackup = function () {
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}`;
+      const backupPayload = {
+        app: "CRM_ALEXINDO_PLANT2",
+        version: "v9",
+        exportedAt: now.toISOString(),
+        exportedAtIndo: formatDateTimeIndoWithDay(now),
+        exportedBy: currentUser ? currentUser.name : "User",
+        summaryCounts: {
+          productions: (state.productions || []).length,
+          downtimes: (state.downtimes || []).length,
+          oilReceipts: (state.oilReceipts || []).length,
+          consumableTxs: (state.consumableTxs || []).length,
+          users: (state.users || []).length
+        },
+        data: sanitizeForFirestore({
+          users: state.users,
+          productions: state.productions,
+          downtimes: state.downtimes,
+          oilReceipts: state.oilReceipts,
+          consumableTxs: state.consumableTxs,
+          initialStocks: state.initialStocks,
+          settings: state.settings,
+          resetRequests: state.resetRequests,
+          auditLogs: state.auditLogs
+        })
+      };
+
+      const jsonStr = JSON.stringify(backupPayload, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const filename = `Backup_CRM_Alexindo_Plant2_${stamp}.json`;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+
+      addAuditLog("FULL BACKUP", "Sistem & Cloud", `Mengunduh file backup ${filename} (${backupPayload.summaryCounts.productions} produksi, ${backupPayload.summaryCounts.downtimes} downtime)`);
+      showToast(`File backup ${filename} berhasil diunduh!`, "success");
+    };
+
+    window.handleRestoreJsonBackup = function (event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      if (!canManageRecords()) {
+        showToast("Hanya Kiki dan Hidris yang dapat melakukan Restore file backup.", "error");
+        event.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          const restored = parsed && parsed.data ? parsed.data : parsed;
+          if (!restored || typeof restored !== "object" || (!Array.isArray(restored.productions) && !Array.isArray(restored.downtimes))) {
+            showToast("Format file backup .JSON tidak valid atau bukan file backup CRM Alexindo.", "error");
+            return;
+          }
+
+          const prodCnt = Array.isArray(restored.productions) ? restored.productions.length : 0;
+          const dtCnt = Array.isArray(restored.downtimes) ? restored.downtimes.length : 0;
+          const oilCnt = Array.isArray(restored.oilReceipts) ? restored.oilReceipts.length : 0;
+          const consCnt = Array.isArray(restored.consumableTxs) ? restored.consumableTxs.length : 0;
+
+          openConfirmModal(
+            "Restore Data dari File Backup (.JSON)",
+            `File "${file.name}" berisi ${prodCnt} Laporan Produksi, ${dtCnt} Downtime, ${oilCnt} Transaksi Oil, dan ${consCnt} Transaksi Consumable. Pulihkan dan sinkronkan ke Firebase Cloud sekarang?`,
+            async () => {
+              if (Array.isArray(restored.users) && restored.users.length > 0) {
+                state.users = syncDefaultPersonnelMetadata(mergeById(restored.users, DEFAULT_USERS));
+              }
+              if (Array.isArray(restored.productions)) state.productions = restored.productions;
+              if (Array.isArray(restored.downtimes)) state.downtimes = restored.downtimes;
+              if (Array.isArray(restored.oilReceipts)) state.oilReceipts = restored.oilReceipts;
+              if (Array.isArray(restored.consumableTxs)) state.consumableTxs = restored.consumableTxs;
+              if (restored.initialStocks && typeof restored.initialStocks === "object") {
+                state.initialStocks = { ...state.initialStocks, ...restored.initialStocks };
+              }
+              if (restored.settings && typeof restored.settings === "object") {
+                state.settings = { ...state.settings, ...restored.settings };
+              }
+              if (Array.isArray(restored.resetRequests)) state.resetRequests = restored.resetRequests;
+              if (Array.isArray(restored.auditLogs)) state.auditLogs = restored.auditLogs;
+
+              addAuditLog("RESTORE BACKUP", "Sistem & Cloud", `Memulihkan database dari ${file.name} (${prodCnt} produksi, ${dtCnt} downtime)`);
+              await persistStateToCloud();
+              window.renderAllViews();
+              showToast("Seluruh data dari file backup berhasil dipulihkan dan disinkronkan ke Cloud!", "success");
+            }
+          );
+        } catch (err) {
+          console.error(err);
+          showToast("Gagal membaca file JSON. Pastikan file tidak rusak.", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // -------------------------------------------------------------------------
     // 6. AUTHENTICATION & USER MANAGEMENT
     // -------------------------------------------------------------------------
     function applyLoggedInUserUI() {
@@ -2587,6 +2841,11 @@
       const clearBtn = document.getElementById("btn-clear-all-prod");
       if (clearBtn) {
         clearBtn.classList.toggle("hidden", !canManageRecords());
+      }
+
+      const restoreWrap = document.getElementById("btn-restore-json-wrap");
+      if (restoreWrap) {
+        restoreWrap.classList.toggle("hidden", !canManageRecords());
       }
 
       const addUserBox = document.getElementById("admin-add-user-box");
@@ -2989,19 +3248,20 @@
     window.checkRollScrapWarnings = function () {
       const scrapRolls = [];
       document.querySelectorAll(".rc-input-row").forEach(row => {
-        const type = row.querySelector(".rc-row-type")?.value || "Roll";
+        const type = row.querySelector(".rc-row-type")?.value || "WR Top";
         const rNo = row.querySelector(".rc-row-number")?.value.trim() || "(Tanpa No.)";
         const diaEl = row.querySelector(".rc-row-diameter");
         if (!diaEl) return;
         const raw = diaEl.value.trim();
+        const limit = getRollScrapLimit(type);
         if (!raw) {
           diaEl.classList.remove("spec-warning-field");
           return;
         }
         const dia = parseId(raw);
-        if (dia > 0 && dia <= 370) {
+        if (dia > 0 && dia <= limit) {
           diaEl.classList.add("spec-warning-field");
-          scrapRolls.push(`${type} (${rNo}: Ø ${formatId(dia, 1)} mm)`);
+          scrapRolls.push(`${type} (${rNo}: Ø ${formatId(dia, 1)} mm ≤ ${limit} mm)`);
         } else {
           diaEl.classList.remove("spec-warning-field");
         }
@@ -3010,7 +3270,7 @@
       const banner = document.getElementById("rc-scrap-warning-banner");
       if (banner) {
         if (scrapRolls.length > 0) {
-          banner.textContent = `⚠️ PERINGATAN SCRAP ROLL (Ø ≤ 370 mm): ${scrapRolls.join(", ")} telah mencapai batas scrap!`;
+          banner.textContent = `⚠️ PERINGATAN SCRAP ROLL: ${scrapRolls.join(", ")} telah mencapai batas diameter scrap!`;
           banner.classList.remove("hidden");
         } else {
           banner.classList.add("hidden");
@@ -3024,6 +3284,12 @@
       const types = ["WR Top", "WR Bottom", "IMR Top", "IMR Bottom", "BUR Top", "BUR Bottom"];
       const selType = prefill.type || "WR Top";
       const prevRollHint = getLastInstalledRollNumber(selType);
+      const diaPlaceholder = selType.startsWith("BUR") ? "1.080,0" : selType.startsWith("IMR") ? "460,0" : "395,0";
+      const lenPlaceholder = selType.startsWith("BUR") ? "10.500,250" : "250,560";
+      const tonPlaceholder = selType.startsWith("BUR") ? "10.000,000" : "1.450,000";
+
+      const chokeOsVal = prefill.chokeOs !== undefined ? prefill.chokeOs : (prefill.choke || "");
+      const chokeDsVal = prefill.chokeDs !== undefined ? prefill.chokeDs : "";
 
       const tr = document.createElement("tr");
       tr.className = "rc-input-row hover:bg-slate-50/70";
@@ -3040,19 +3306,22 @@
           <input type="text" value="${escapeHtml(prefill.replacedRollNumber || "")}" placeholder="${prevRollHint ? `Sblm: ${escapeHtml(prevRollHint)}` : "No. Roll Lama"}" class="rc-row-replaced w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
         </td>
         <td class="py-2 px-3">
-          <input type="text" inputmode="decimal" oninput="window.checkRollScrapWarnings()" value="${prefill.diameter ? formatId(prefill.diameter, 1) : ""}" placeholder="395,0" class="rc-row-diameter fmt-decimal w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs text-right font-semibold">
+          <input type="text" inputmode="decimal" oninput="window.checkRollScrapWarnings()" value="${prefill.diameter ? formatId(prefill.diameter, 1) : ""}" placeholder="${diaPlaceholder}" class="rc-row-diameter fmt-decimal w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs text-right font-semibold">
         </td>
         <td class="py-2 px-3">
-          <input type="text" inputmode="decimal" value="${prefill.lengthKm ? formatId(prefill.lengthKm, 1) : ""}" placeholder="120,5" class="rc-row-length fmt-decimal w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs text-right">
+          <input type="text" inputmode="numeric" value="${prefill.lengthKm ? formatId(prefill.lengthKm, 3) : ""}" placeholder="${lenPlaceholder}" title="Ketik angka dalam meter (misal 250560 otomatis jadi 250,560 Km)" class="rc-row-length fmt-meter-to-km w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs text-right font-semibold">
         </td>
         <td class="py-2 px-3">
-          <input type="text" inputmode="decimal" value="${prefill.tonnage ? formatId(prefill.tonnage, 1) : ""}" placeholder="1.450,0" class="rc-row-tonnage fmt-decimal w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs text-right">
+          <input type="text" inputmode="numeric" value="${prefill.tonnage ? formatId(prefill.tonnage, 3) : ""}" placeholder="${tonPlaceholder}" title="Ketik angka dalam Kg (misal 10000000 otomatis jadi 10.000,000 Ton)" class="rc-row-tonnage fmt-kg-to-ton w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs text-right font-semibold">
         </td>
         <td class="py-2 px-3">
           <input type="text" inputmode="decimal" value="${prefill.roughness ? formatId(prefill.roughness, 2) : ""}" placeholder="0,45" class="rc-row-roughness fmt-decimal w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs text-right">
         </td>
         <td class="py-2 px-3">
-          <input type="text" value="${escapeHtml(prefill.choke || "")}" placeholder="CH-01" class="rc-row-choke w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+          <input type="text" value="${escapeHtml(chokeOsVal)}" placeholder="OS-01" class="rc-row-choke-os w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+        </td>
+        <td class="py-2 px-3">
+          <input type="text" value="${escapeHtml(chokeDsVal)}" placeholder="DS-01" class="rc-row-choke-ds w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
         </td>
         <td class="py-2 px-3">
           <input type="text" value="${escapeHtml(prefill.remarks || "")}" placeholder="Keterangan" class="rc-row-remarks w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
@@ -3081,6 +3350,10 @@
       } else {
         window.addRollChangeRow({ type: "WR Top" });
         window.addRollChangeRow({ type: "WR Bottom" });
+        window.addRollChangeRow({ type: "IMR Top" });
+        window.addRollChangeRow({ type: "IMR Bottom" });
+        window.addRollChangeRow({ type: "BUR Top" });
+        window.addRollChangeRow({ type: "BUR Bottom" });
       }
     }
 
@@ -3146,10 +3419,11 @@
         const lengthKm = parseId(row.querySelector(".rc-row-length")?.value);
         const tonnage = parseId(row.querySelector(".rc-row-tonnage")?.value);
         const roughness = parseId(row.querySelector(".rc-row-roughness")?.value);
-        const choke = (row.querySelector(".rc-row-choke")?.value || "").trim();
+        const chokeOs = (row.querySelector(".rc-row-choke-os")?.value || "").trim();
+        const chokeDs = (row.querySelector(".rc-row-choke-ds")?.value || "").trim();
         const remarks = (row.querySelector(".rc-row-remarks")?.value || "").trim();
 
-        if (rollNumber || diameter > 0 || lengthKm > 0 || tonnage > 0 || remarks) {
+        if (rollNumber || diameter > 0 || lengthKm > 0 || tonnage > 0 || chokeOs || chokeDs || remarks) {
           rollChanges.push({
             type,
             rollNumber,
@@ -3158,7 +3432,8 @@
             lengthKm,
             tonnage,
             roughness,
-            choke,
+            chokeOs,
+            chokeDs,
             remarks
           });
         }
@@ -3222,7 +3497,7 @@
         const endT = formatTimeAutoDot(document.getElementById("rc-dt-end")?.value || "");
         const dur = calcMinutesBetween(startT, endT);
         if (startT.length === 5 && endT.length === 5 && dur > 0) {
-          const rollNames = payload.rollChanges.map(r => `${r.type} (${r.rollNumber || "-"})`).join(", ");
+          const rollNames = payload.rollChanges.map(r => `${r.type} (Baru: ${r.rollNumber || "-"}, Diganti: ${r.replacedRollNumber || "-"})`).join(", ");
           state.downtimes.unshift({
             id: `dt-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
             date: payload.date,
@@ -4241,12 +4516,103 @@
       }
     }
 
+    // -------------------------------------------------------------------------
+    // ROLL CHANGE REPORT RENDER & ADMIN DIRECT EDIT (KIKI & HIDRIS)
+    // -------------------------------------------------------------------------
+    window.openEditRcModal = function (prodId, rcIdx) {
+      if (!canManageRecords()) {
+        showToast("Akses ditolak: Hanya Kiki (Admin/Engineer) dan Hidris (Kepala Bagian) yang dapat mengedit Roll Change.", "error");
+        return;
+      }
+      const prod = (state.productions || []).find(p => p.id === prodId);
+      if (!prod || !Array.isArray(prod.rollChanges) || !prod.rollChanges[rcIdx]) return;
+      const rc = prod.rollChanges[rcIdx];
+
+      document.getElementById("edit-rc-prod-id").value = prodId;
+      document.getElementById("edit-rc-index").value = String(rcIdx);
+      document.getElementById("edit-rc-subtitle").textContent = `${formatDateIndoWithDay(prod.date)} • Shift ${prod.shift} (${prod.group})`;
+
+      document.getElementById("edit-rc-type").value = rc.type || "WR Top";
+      document.getElementById("edit-rc-number").value = rc.rollNumber || "";
+      document.getElementById("edit-rc-replaced").value = rc.replacedRollNumber || "";
+      document.getElementById("edit-rc-diameter").value = rc.diameter ? formatId(rc.diameter, 1) : "";
+      document.getElementById("edit-rc-length").value = rc.lengthKm ? formatId(rc.lengthKm, 3) : "";
+      document.getElementById("edit-rc-tonnage").value = rc.tonnage ? formatId(rc.tonnage, 3) : "";
+      document.getElementById("edit-rc-roughness").value = rc.roughness ? formatId(rc.roughness, 2) : "";
+      document.getElementById("edit-rc-choke-os").value = rc.chokeOs !== undefined ? rc.chokeOs : (rc.choke || "");
+      document.getElementById("edit-rc-choke-ds").value = rc.chokeDs || "";
+      document.getElementById("edit-rc-remarks").value = rc.remarks || "";
+
+      document.getElementById("edit-rc-modal")?.classList.remove("hidden");
+    };
+
+    window.closeEditRcModal = function () {
+      document.getElementById("edit-rc-modal")?.classList.add("hidden");
+    };
+
+    window.submitEditRcModal = async function (e) {
+      if (e) e.preventDefault();
+      if (!canManageRecords()) {
+        showToast("Hanya Kiki dan Hidris yang dapat menyimpan perubahan Roll Change.", "error");
+        return false;
+      }
+      const prodId = document.getElementById("edit-rc-prod-id")?.value;
+      const rcIdx = parseInt(document.getElementById("edit-rc-index")?.value || "-1", 10);
+      const prod = (state.productions || []).find(p => p.id === prodId);
+      if (!prod || !Array.isArray(prod.rollChanges) || rcIdx < 0 || !prod.rollChanges[rcIdx]) return false;
+
+      const updatedRc = {
+        ...prod.rollChanges[rcIdx],
+        type: document.getElementById("edit-rc-type")?.value || "WR Top",
+        rollNumber: (document.getElementById("edit-rc-number")?.value || "").trim(),
+        replacedRollNumber: (document.getElementById("edit-rc-replaced")?.value || "").trim(),
+        diameter: parseId(document.getElementById("edit-rc-diameter")?.value),
+        lengthKm: parseId(document.getElementById("edit-rc-length")?.value),
+        tonnage: parseId(document.getElementById("edit-rc-tonnage")?.value),
+        roughness: parseId(document.getElementById("edit-rc-roughness")?.value),
+        chokeOs: (document.getElementById("edit-rc-choke-os")?.value || "").trim(),
+        chokeDs: (document.getElementById("edit-rc-choke-ds")?.value || "").trim(),
+        remarks: (document.getElementById("edit-rc-remarks")?.value || "").trim()
+      };
+
+      prod.rollChanges[rcIdx] = updatedRc;
+      addAuditLog("EDIT ROLL CHANGE", "Roll Change Report", `Mengedit ${updatedRc.type} (${updatedRc.rollNumber}) pada ${formatDateIndoWithDay(prod.date)} Shift ${prod.shift}`);
+      await persistStateToCloud();
+      window.closeEditRcModal();
+      window.renderAllViews();
+      showToast("Data Roll Change berhasil diperbarui!", "success");
+      return false;
+    };
+
+    window.deleteRollChangeEntry = function (prodId, rcIdx) {
+      if (!canManageRecords()) {
+        showToast("Hanya Kiki dan Hidris yang dapat menghapus baris Roll Change.", "error");
+        return;
+      }
+      const prod = (state.productions || []).find(p => p.id === prodId);
+      if (!prod || !Array.isArray(prod.rollChanges) || !prod.rollChanges[rcIdx]) return;
+      const rc = prod.rollChanges[rcIdx];
+      openConfirmModal(
+        "Hapus Data Roll Change",
+        `Hapus riwayat penggantian ${rc.type} (${rc.rollNumber || "-"}) pada ${formatDateIndoWithDay(prod.date)} Shift ${prod.shift}?`,
+        async () => {
+          prod.rollChanges.splice(rcIdx, 1);
+          addAuditLog("HAPUS ROLL CHANGE", "Roll Change Report", `Menghapus ${rc.type} (${rc.rollNumber || "-"}) pada ${formatDateIndoWithDay(prod.date)}`);
+          await persistStateToCloud();
+          window.renderAllViews();
+          showToast("Baris Roll Change berhasil dihapus.", "info");
+        }
+      );
+    };
+
     function renderRollChangeView() {
       const allRc = [];
       (state.productions || []).forEach(p => {
-        (p.rollChanges || []).forEach(rc => {
+        (p.rollChanges || []).forEach((rc, rcIndex) => {
           allRc.push({
             ...rc,
+            prodId: p.id,
+            rcIndex,
             date: p.date,
             shift: p.shift,
             group: p.group
@@ -4288,27 +4654,43 @@
       const tbody = document.getElementById("rc-report-tbody");
       if (tbody) {
         if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">Belum ada data penggantian roll pada periode ini.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="13" class="py-8 text-center text-slate-400">Belum ada data penggantian roll pada periode ini.</td></tr>`;
         } else {
-          tbody.innerHTML = filtered.map(r => `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(formatDateIndoWithDay(r.date))}</td>
-              <td class="py-2.5 px-4 font-semibold text-[#0A1195]">Shift ${escapeHtml(r.shift)}</td>
-              <td class="py-2.5 px-4 font-bold">${escapeHtml(r.type)}</td>
-              <td class="py-2.5 px-4 font-extrabold text-slate-900">${escapeHtml(r.rollNumber || "-")}</td>
-              <td class="py-2.5 px-4 text-slate-600">${escapeHtml(r.replacedRollNumber || "-")}</td>
-              <td class="py-2.5 px-4 text-right font-bold ${r.diameter > 0 && r.diameter <= 370 ? "text-red-600" : ""}">${r.diameter ? formatId(r.diameter, 1) : "-"}</td>
-              <td class="py-2.5 px-4 text-right">${r.lengthKm ? formatId(r.lengthKm, 1) : "-"}</td>
-              <td class="py-2.5 px-4 text-right font-semibold">${r.tonnage ? formatId(r.tonnage, 1) : "-"}</td>
-              <td class="py-2.5 px-4 text-right">${r.roughness ? formatId(r.roughness, 2) : "-"}</td>
-              <td class="py-2.5 px-4">${escapeHtml(r.choke || "-")}</td>
-              <td class="py-2.5 px-4 text-slate-600">${escapeHtml(r.remarks || "-")}</td>
-            </tr>
-          `).join("");
+          const allowManage = canManageRecords();
+          tbody.innerHTML = filtered.map(r => {
+            const limit = getRollScrapLimit(r.type);
+            const isScrapDia = r.diameter > 0 && r.diameter <= limit;
+            const chokeOs = r.chokeOs !== undefined ? r.chokeOs : (r.choke || "-");
+            const chokeDs = r.chokeDs || "-";
+            const actionHtml = allowManage
+              ? `<div class="inline-flex items-center gap-1">
+                  <button type="button" onclick="window.openEditRcModal('${escapeJsAttr(r.prodId)}', ${r.rcIndex})" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[10px]">Edit</button>
+                  <button type="button" onclick="window.deleteRollChangeEntry('${escapeJsAttr(r.prodId)}', ${r.rcIndex})" class="px-2 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-[10px]">Hapus</button>
+                </div>`
+              : `<span class="text-[10px] text-slate-400 italic">Terkunci</span>`;
+
+            return `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(formatDateIndoWithDay(r.date))}</td>
+                <td class="py-2.5 px-4 font-semibold text-[#0A1195]">Shift ${escapeHtml(r.shift)}</td>
+                <td class="py-2.5 px-4 font-bold">${escapeHtml(r.type)}</td>
+                <td class="py-2.5 px-4 font-extrabold text-slate-900">${escapeHtml(r.rollNumber || "-")}</td>
+                <td class="py-2.5 px-4 text-slate-600">${escapeHtml(r.replacedRollNumber || "-")}</td>
+                <td class="py-2.5 px-4 text-right font-bold ${isScrapDia ? "text-red-600" : ""}">${r.diameter ? formatId(r.diameter, 1) : "-"}</td>
+                <td class="py-2.5 px-4 text-right font-semibold">${r.lengthKm ? formatId(r.lengthKm, 3) : "-"}</td>
+                <td class="py-2.5 px-4 text-right font-semibold">${r.tonnage ? formatId(r.tonnage, 3) : "-"}</td>
+                <td class="py-2.5 px-4 text-right">${r.roughness ? formatId(r.roughness, 2) : "-"}</td>
+                <td class="py-2.5 px-4">${escapeHtml(chokeOs || "-")}</td>
+                <td class="py-2.5 px-4">${escapeHtml(chokeDs || "-")}</td>
+                <td class="py-2.5 px-4 text-slate-600">${escapeHtml(r.remarks || "-")}</td>
+                <td class="py-2.5 px-4 text-center">${actionHtml}</td>
+              </tr>
+            `;
+          }).join("");
         }
       }
 
-      // Render Roll Lifecycle Tracking (Scrap threshold <= 370 mm)
+      // Render Roll Lifecycle Tracking (WR <= 370, IMR <= 440, BUR <= 1050)
       const lifecycleMap = new Map();
       allRc.forEach(r => {
         if (!r.rollNumber) return;
@@ -4336,13 +4718,14 @@
       if (lcTbody) {
         const lcList = Array.from(lifecycleMap.values()).sort((a, b) => a.rollNumber.localeCompare(b.rollNumber));
         if (lcList.length === 0) {
-          lcTbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada riwayat nomor roll tercatat.</td></tr>`;
+          lcTbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Belum ada riwayat nomor roll tercatat.</td></tr>`;
         } else {
           lcTbody.innerHTML = lcList.map(it => {
-            const margin = it.lastDia > 0 ? it.lastDia - 370 : null;
+            const limit = getRollScrapLimit(it.type);
+            const margin = it.lastDia > 0 ? it.lastDia - limit : null;
             let statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Aktif / Layak</span>`;
             if (margin !== null && margin <= 0) {
-              statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[10px]">SCRAP (≤ 370 mm)</span>`;
+              statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[10px]">SCRAP (≤ ${limit} mm)</span>`;
             } else if (margin !== null && margin <= 5) {
               statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">Mendekati Scrap</span>`;
             }
@@ -4352,9 +4735,10 @@
                 <td class="py-2.5 px-4 font-extrabold text-slate-900">${escapeHtml(it.rollNumber)}</td>
                 <td class="py-2.5 px-4 font-semibold text-slate-700">${escapeHtml(it.type)}</td>
                 <td class="py-2.5 px-4 text-center font-bold">${it.count}x</td>
-                <td class="py-2.5 px-4 text-right font-semibold">${formatId(it.totalTon, 1)} T</td>
-                <td class="py-2.5 px-4 text-right">${formatId(it.totalKm, 1)} Km</td>
+                <td class="py-2.5 px-4 text-right font-semibold">${formatId(it.totalTon, 3)} T</td>
+                <td class="py-2.5 px-4 text-right">${formatId(it.totalKm, 3)} Km</td>
                 <td class="py-2.5 px-4 text-right font-bold">${it.lastDia > 0 ? `${formatId(it.lastDia, 1)} mm` : "-"}</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-slate-500">≤ ${formatId(limit, 0)} mm</td>
                 <td class="py-2.5 px-4 text-right font-bold ${margin !== null && margin <= 5 ? "text-red-600" : "text-slate-700"}">${margin !== null ? `${formatId(margin, 1)} mm` : "-"}</td>
                 <td class="py-2.5 px-4 text-center">${statusBadge}</td>
               </tr>
@@ -4365,8 +4749,14 @@
     }
 
     // -------------------------------------------------------------------------
-    // 14. MONTHLY SUMMARY, YEARLY SUMMARY, TREND CHART & WHATSAPP REPORT
+    // 14. MONTHLY SUMMARY (ALL INPUT DATA), YEARLY SUMMARY, TREND & WA REPORT
     // -------------------------------------------------------------------------
+    function avgPositive(arr, selector) {
+      const vals = arr.map(selector).filter(v => Number.isFinite(v) && v > 0);
+      if (vals.length === 0) return 0;
+      return vals.reduce((a, b) => a + b, 0) / vals.length;
+    }
+
     function getMonthDailyRows(ym) {
       const [yStr, mStr] = ym.split("-");
       const y = parseInt(yStr, 10);
@@ -4374,7 +4764,6 @@
       const daysInMonth = new Date(y, m, 0).getDate();
       const rows = [];
 
-      // Running CRM Oil across month
       const usedBefore = (state.productions || [])
         .filter(p => p.date < `${ym}-01`)
         .reduce((s, p) => s + (Number(p.oilUsedLiter) || 0), 0);
@@ -4401,9 +4790,22 @@
         const q5 = dayProds.reduce((s, p) => s + (Number(p.scrapQ5) || 0), 0);
         const totalScrap = q3 + q5;
         const yieldPct = orderKg > 0 ? (outputKg / orderKg) * 100 : 0;
+
+        const avgThick = avgPositive(dayProds, p => Number(p.thickness));
+        const avgWidth = avgPositive(dayProds, p => Number(p.width));
+
         const oilUsedL = dayProds.reduce((s, p) => s + (Number(p.oilUsedLiter) || 0), 0);
         const oilUsedKg = oilUsedL * LITER_TO_KG;
         const efev = outputKg > 0 ? oilUsedKg / (outputKg / 1000) : 0;
+
+        const avgConc = avgPositive(dayProds, p => Number(p.oilConc));
+        const avgCond = avgPositive(dayProds, p => Number(p.oilCond));
+        const avgPh = avgPositive(dayProds, p => Number(p.oilPh));
+        const avgLevel = avgPositive(dayProds, p => Number(p.oilLevel));
+        const avgTemp = avgPositive(dayProds, p => Number(p.oilTemp));
+        const avgFe = avgPositive(dayProds, p => Number(p.oilFe));
+        const avgDemin = avgPositive(dayProds, p => Number(p.oilDemin));
+
         const dtMins = dayDts.reduce((s, x) => s + (Number(x.duration) || 0), 0);
 
         runningSisaCrm = Math.max(0, runningSisaCrm + dayOilTaken - oilUsedL);
@@ -4421,11 +4823,20 @@
           q5,
           totalScrap,
           yieldPct,
+          avgThick,
+          avgWidth,
           oilUsedL,
           oilUsedKg,
           dayOilTaken,
           sisaCrm: runningSisaCrm,
           efev,
+          avgConc,
+          avgCond,
+          avgPh,
+          avgLevel,
+          avgTemp,
+          avgFe,
+          avgDemin,
           dtMins
         });
       }
@@ -4446,11 +4857,24 @@
       const totQ5 = rows.reduce((s, r) => s + r.q5, 0);
       const totScrap = totQ3 + totQ5;
       const totYield = totOrder > 0 ? (totOutput / totOrder) * 100 : 0;
+
+      const mAvgThick = avgPositive(rows, r => r.avgThick);
+      const mAvgWidth = avgPositive(rows, r => r.avgWidth);
+
       const totOilL = rows.reduce((s, r) => s + r.oilUsedL, 0);
       const totOilKg = totOilL * LITER_TO_KG;
       const totOilTaken = rows.reduce((s, r) => s + r.dayOilTaken, 0);
       const lastSisaCrm = rows.length > 0 ? rows[rows.length - 1].sisaCrm : 0;
       const totEfev = totOutput > 0 ? totOilKg / (totOutput / 1000) : 0;
+
+      const mAvgConc = avgPositive(rows, r => r.avgConc);
+      const mAvgCond = avgPositive(rows, r => r.avgCond);
+      const mAvgPh = avgPositive(rows, r => r.avgPh);
+      const mAvgLevel = avgPositive(rows, r => r.avgLevel);
+      const mAvgTemp = avgPositive(rows, r => r.avgTemp);
+      const mAvgFe = avgPositive(rows, r => r.avgFe);
+      const mAvgDemin = avgPositive(rows, r => r.avgDemin);
+
       const totDt = rows.reduce((s, r) => s + r.dtMins, 0);
 
       // Update Monthly Target Progress Bar
@@ -4476,7 +4900,7 @@
       if (!tbody) return;
 
       const bodyHtml = rows.map(r => {
-        const hasData = r.orderKg > 0 || r.outputKg > 0 || r.dtMins > 0 || r.dayOilTaken > 0;
+        const hasData = r.orderKg > 0 || r.outputKg > 0 || r.dtMins > 0 || r.dayOilTaken > 0 || r.avgConc > 0;
         return `
           <tr class="${hasData ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/50 text-slate-400"}">
             <td class="py-1.5 px-3 font-semibold text-slate-800">${escapeHtml(formatDateIndoWithDay(r.dateStr))}</td>
@@ -4490,11 +4914,20 @@
             <td class="py-1.5 px-2.5 text-right">${r.q5 ? formatId(r.q5, 0) : "-"}</td>
             <td class="py-1.5 px-2.5 text-right font-semibold text-red-600">${r.totalScrap ? formatId(r.totalScrap, 0) : "-"}</td>
             <td class="py-1.5 px-2.5 text-right font-bold text-emerald-700">${r.yieldPct ? `${formatId(r.yieldPct, 2)}%` : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgThick ? formatId(r.avgThick, 3) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgWidth ? formatId(r.avgWidth, 0) : "-"}</td>
             <td class="py-1.5 px-2.5 text-right">${r.oilUsedL ? formatId(r.oilUsedL, 0) : "-"}</td>
             <td class="py-1.5 px-2.5 text-right">${r.oilUsedKg ? formatId(r.oilUsedKg, 1) : "-"}</td>
             <td class="py-1.5 px-2.5 text-right text-blue-700">${r.dayOilTaken ? formatId(r.dayOilTaken, 0) : "-"}</td>
             <td class="py-1.5 px-2.5 text-right font-semibold text-emerald-800">${formatId(r.sisaCrm, 0)}</td>
             <td class="py-1.5 px-2.5 text-right font-semibold">${r.efev ? formatId(r.efev, 3) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgConc ? formatId(r.avgConc, 2) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgCond ? formatId(r.avgCond, 0) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgPh ? formatId(r.avgPh, 2) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgLevel ? formatId(r.avgLevel, 2) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgTemp ? formatId(r.avgTemp, 1) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgFe ? formatId(r.avgFe, 0) : "-"}</td>
+            <td class="py-1.5 px-2.5 text-right">${r.avgDemin ? formatId(r.avgDemin, 2) : "-"}</td>
             <td class="py-1.5 px-2.5 text-right font-bold text-red-600">${r.dtMins ? formatId(r.dtMins, 0) : "-"}</td>
           </tr>
         `;
@@ -4502,7 +4935,7 @@
 
       const totalRowHtml = `
         <tr class="bg-slate-800 text-white font-extrabold">
-          <td class="py-2 px-3">TOTAL ${escapeHtml(formatMonthIndo(ym).toUpperCase())}</td>
+          <td class="py-2 px-3">TOTAL / AVG ${escapeHtml(formatMonthIndo(ym).toUpperCase())}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totOrder, 0)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totOutput, 0)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totCoil, 0)}</td>
@@ -4513,11 +4946,20 @@
           <td class="py-2 px-2.5 text-right">${formatId(totQ5, 0)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totScrap, 0)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totYield, 2)}%</td>
+          <td class="py-2 px-2.5 text-right">${mAvgThick ? formatId(mAvgThick, 3) : "-"}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgWidth ? formatId(mAvgWidth, 0) : "-"}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totOilL, 0)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totOilKg, 1)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totOilTaken, 0)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(lastSisaCrm, 0)}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totEfev, 3)}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgConc ? formatId(mAvgConc, 2) : "-"}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgCond ? formatId(mAvgCond, 0) : "-"}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgPh ? formatId(mAvgPh, 2) : "-"}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgLevel ? formatId(mAvgLevel, 2) : "-"}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgTemp ? formatId(mAvgTemp, 1) : "-"}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgFe ? formatId(mAvgFe, 0) : "-"}</td>
+          <td class="py-2 px-2.5 text-right">${mAvgDemin ? formatId(mAvgDemin, 2) : "-"}</td>
           <td class="py-2 px-2.5 text-right">${formatId(totDt, 0)}</td>
         </tr>
       `;
@@ -4630,9 +5072,13 @@
       if (!ta) return;
 
       const dtObj = new Date(`${targetDate}T00:00:00`);
-      const enDateStr = Number.isNaN(dtObj.getTime())
-        ? targetDate
-        : `${DAYS_EN[dtObj.getDay()]}, ${dtObj.getDate()} ${MONTHS_EN[dtObj.getMonth()]} ${dtObj.getFullYear()}`;
+      const dayNameEn = Number.isNaN(dtObj.getTime()) ? "" : DAYS_EN[dtObj.getDay()];
+      const dayNum = Number.isNaN(dtObj.getTime()) ? targetDate.slice(8, 10) : dtObj.getDate();
+      const monthNameId = Number.isNaN(dtObj.getTime()) ? "" : BULAN_INDO[dtObj.getMonth()];
+      const yearNum = Number.isNaN(dtObj.getTime()) ? targetDate.slice(0, 4) : dtObj.getFullYear();
+      const headerDateStr = dayNameEn ? `${dayNameEn}, ${dayNum} ${monthNameId} ${yearNum}` : targetDate;
+      const shortDateStr = monthNameId ? `${dayNum} ${monthNameId}` : targetDate;
+      const monthYearStr = monthNameId ? `${monthNameId} ${yearNum}` : targetDate.slice(0, 7);
 
       const ym = targetDate.slice(0, 7);
       const dayProds = (state.productions || []).filter(p => p.date === targetDate);
@@ -4640,61 +5086,91 @@
       const dayDts = (state.downtimes || []).filter(d => d.date === targetDate);
       const cumDts = (state.downtimes || []).filter(d => d.date >= `${ym}-01` && d.date <= targetDate);
 
+      // Daily metrics
       const dOrder = dayProds.reduce((s, p) => s + (Number(p.orderKg) || 0), 0);
       const dOutput = dayProds.reduce((s, p) => s + (Number(p.outputKg) || 0), 0);
       const dCoils = dayProds.reduce((s, p) => s + (Number(p.coilCount) || 0), 0);
       const dYield = dOrder > 0 ? (dOutput / dOrder) * 100 : 0;
+      const avgThick = avgPositive(dayProds, p => Number(p.thickness));
+      const avgWidth = avgPositive(dayProds, p => Number(p.width));
 
-      const thickList = dayProds.filter(p => Number(p.thickness) > 0).map(p => Number(p.thickness));
-      const widthList = dayProds.filter(p => Number(p.width) > 0).map(p => Number(p.width));
-      const avgThick = thickList.length > 0 ? thickList.reduce((a, b) => a + b, 0) / thickList.length : 0;
-      const avgWidth = widthList.length > 0 ? widthList.reduce((a, b) => a + b, 0) / widthList.length : 0;
-
+      // Monthly cumulative metrics
+      const cOrder = cumProds.reduce((s, p) => s + (Number(p.orderKg) || 0), 0);
       const cOutput = cumProds.reduce((s, p) => s + (Number(p.outputKg) || 0), 0);
       const cCoils = cumProds.reduce((s, p) => s + (Number(p.coilCount) || 0), 0);
+      const cYield = cOrder > 0 ? (cOutput / cOrder) * 100 : 0;
+      const cAvgThick = avgPositive(cumProds, p => Number(p.thickness));
+      const cAvgWidth = avgPositive(cumProds, p => Number(p.width));
 
+      // Rolling Oil Consumption
       const dOilL = dayProds.reduce((s, p) => s + (Number(p.oilUsedLiter) || 0), 0);
       const dOilKg = dOilL * LITER_TO_KG;
-      const dEfev = dOutput > 0 ? dOilKg / (dOutput / 1000) : 0;
-
       const cOilL = cumProds.reduce((s, p) => s + (Number(p.oilUsedLiter) || 0), 0);
       const cOilKg = cOilL * LITER_TO_KG;
       const cEfev = cOutput > 0 ? cOilKg / (cOutput / 1000) : 0;
 
-      const availCrm = getAvailableCrmOilBalanceLiter(null);
-
+      // Downtime
       const dDtMin = dayDts.reduce((s, d) => s + (Number(d.duration) || 0), 0);
       const cDtMin = cumDts.reduce((s, d) => s + (Number(d.duration) || 0), 0);
       const dtLines = dayDts.length > 0
-        ? dayDts.map(d => `  • [${d.category}] ${normalizeTimeDot(d.startTime)}-${normalizeTimeDot(d.endTime)} (${formatId(d.duration, 0)} min): ${d.description}`).join("\n")
-        : "  • None";
+        ? dayDts.map(d => `- [${d.category}] ${normalizeTimeDot(d.startTime)}-${normalizeTimeDot(d.endTime)} (${formatId(d.duration, 0)} min): ${d.description}`).join("\n")
+        : "- None";
 
-      const getShiftCoolantLine = (sNum) => {
-        const sp = dayProds.find(p => String(p.shift) === String(sNum));
-        if (!sp) return `- Shift ${sNum}: Conc - % | Fe - PPM`;
-        return `- Shift ${sNum}: Conc ${formatId(sp.oilConc || 0, 2)}% | Fe ${formatId(sp.oilFe || 0, 0)} PPM`;
+      // Shift Coolant Checks
+      const getShiftProd = (sNum) => dayProds.find(p => String(p.shift) === String(sNum));
+      const fmtConc = (sNum) => {
+        const sp = getShiftProd(sNum);
+        return sp && Number(sp.oilConc) > 0 ? `${formatId(sp.oilConc, 2)}%` : "- %";
+      };
+      const fmtFe = (sNum) => {
+        const sp = getShiftProd(sNum);
+        return sp && Number(sp.oilFe) > 0 ? `${formatId(sp.oilFe, 0)} ppm` : "- ppm";
+      };
+      const fmtCond = (sNum) => {
+        const sp = getShiftProd(sNum);
+        return sp && Number(sp.oilCond) > 0 ? `${formatId(sp.oilCond, 0)} µS/cm` : "-";
       };
 
       const reportText = [
         `Daily Production Report CRM`,
-        `- Production Results for ${enDateStr}: ${formatId(dOutput, 0)} Kg`,
+        `- Production Results for ${headerDateStr}: ${formatId(dOutput, 0)} Kg`,
         `- Yield : ${formatId(dYield, 2)}%`,
         `- Avg. Thickness order : ${formatId(avgThick, 3)} mm`,
         `- Avg. Width order : ${formatId(avgWidth, 0)} mm`,
         `- Total Coil: ${formatId(dCoils, 0)} Coil`,
-        `- Cumulative Production Results : ${formatId(cOutput, 0)} Kg`,
-        `- Cumulative Coils: ${formatId(cCoils, 0)} Coil`,
-        `- Rolling Oil Consumption : ${formatId(dOilL, 0)} L (${formatId(dOilKg, 1)} Kg) | EFEV: ${formatId(dEfev, 3)} Kg/Ton`,
-        `- Cumulative Rolling Oil Consumption: ${formatId(cOilL, 0)} L (${formatId(cOilKg, 1)} Kg) | EFEV: ${formatId(cEfev, 3)} Kg/Ton`,
-        `- Remaining Rolling Oil Stock (CRM Area): ${formatId(availCrm, 0)} L`,
-        `- Downtime : ${formatId(dDtMin, 0)} Minutes`,
-        `- Cumulative Downtime : ${formatId(cDtMin, 0)} Minutes`,
-        `- Downtime Details:`,
+        ``,
+        `- Total Production for ${monthYearStr}: ${formatId(cOutput, 0)} Kg`,
+        `- Yield ${monthNameId}: ${formatId(cYield, 2)}%`,
+        `- Avg. Thickness order ${monthNameId}: ${formatId(cAvgThick, 3)} mm`,
+        `- Avg. Width order ${monthNameId}: ${formatId(cAvgWidth, 0)} mm`,
+        `- Total Coil ${monthNameId}: ${formatId(cCoils, 0)} Coil`,
+        ``,
+        `Rolling Oil Consumption:`,
+        `- Addition During Running on ${shortDateStr} : ${formatId(dOilKg, 1)} Kg`,
+        `- Total Rolling Oil Consumption for ${monthNameId} : ${formatId(cOilKg, 1)} kg`,
+        `- EFEV : ${formatId(cEfev, 3)} Kg/Ton`,
+        ``,
+        `Downtime:`,
+        `- Total Downtime: ${formatId(dDtMin, 0)} minutes`,
+        `- Cumulative Downtime : ${formatId(cDtMin, 0)} minutes`,
+        ``,
+        `Downtime Details:`,
         dtLines,
-        `- Coolant Check (Concentration & Fe):`,
-        getShiftCoolantLine(1),
-        getShiftCoolantLine(2),
-        getShiftCoolantLine(3)
+        ``,
+        `Concentration Coolant`,
+        `Shift 1: ${fmtConc(1)}`,
+        `Shift 2: ${fmtConc(2)}`,
+        `Shift 3: ${fmtConc(3)}`,
+        ``,
+        `Fe Coolant`,
+        `Shift 1: ${fmtFe(1)}`,
+        `Shift 2: ${fmtFe(2)}`,
+        `Shift 3: ${fmtFe(3)}`,
+        ``,
+        `Conductivity`,
+        `Shift 1: ${fmtCond(1)}`,
+        `Shift 2: ${fmtCond(2)}`,
+        `Shift 3: ${fmtCond(3)}`
       ].join("\n");
 
       ta.value = reportText;
@@ -4838,10 +5314,11 @@
           No_Roll_Baru: "WR-105",
           No_Roll_Diganti: "WR-102",
           Diameter_mm: 396.5,
-          Length_Km: 110.2,
+          Length_Km: 250.560,
           Tonase_T: 1350,
           Roughness_um: 0.45,
-          No_Choke: "CH-01",
+          No_Choke_OS: "OS-01",
+          No_Choke_DS: "DS-01",
           Remarks: "Ganti rutin"
         }];
         filename = "Template_RollChange_CRM_Alexindo.xlsx";
@@ -4964,7 +5441,8 @@
                   lengthKm: parseId(r.Length_Km),
                   tonnage: parseId(r.Tonase_T),
                   roughness: parseId(r.Roughness_um),
-                  choke: String(r.No_Choke || ""),
+                  chokeOs: String(r.No_Choke_OS || r.No_Choke || ""),
+                  chokeDs: String(r.No_Choke_DS || ""),
                   remarks: String(r.Remarks || "")
                 }]
               });
@@ -5052,7 +5530,6 @@
     };
 
     function bindLiveInputs() {
-      // Thousand & Decimal live formatting
       document.addEventListener("input", (e) => {
         const el = e.target;
         if (!el || el.tagName !== "INPUT") return;
@@ -5064,6 +5541,10 @@
         } else if (el.classList.contains("fmt-decimal")) {
           const cur = el.value;
           const formatted = formatLiveThousands(cur, true);
+          if (cur !== formatted) el.value = formatted;
+        } else if (el.classList.contains("fmt-meter-to-km") || el.classList.contains("fmt-kg-to-ton")) {
+          const cur = el.value;
+          const formatted = formatLiveThousandScale3Dec(cur);
           if (cur !== formatted) el.value = formatted;
         } else if (el.classList.contains("time-auto-input")) {
           const cur = el.value;
